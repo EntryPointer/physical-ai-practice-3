@@ -51,12 +51,9 @@ def load_rl_policy(checkpoint_path: str, device: str) -> RLPolicy:
     return policy
 
 
-
 def run_episode_bc(env, policy, device, seed):
     obs = env.reset(seed=seed)
-
     for step in range(env.episode_length):
-        # 1. HWC uint8 -> BCHW float32 [0, 1]
         obs_tensor = (
             torch.from_numpy(obs)
             .permute(2, 0, 1)
@@ -64,20 +61,12 @@ def run_episode_bc(env, policy, device, seed):
             .to(device=device, dtype=torch.float32)
             .div(255.0)
         )
-
-        # 2. Предсказываем действие без градиентов
         with torch.no_grad():
             action = policy(obs_tensor).squeeze(0).cpu().numpy()
-
-        # 3. Выполняем действие в симуляторе
         obs, success, done = env.step(action)
-
-        # 4. Проверяем завершение эпизода
         if done:
             return success, step + 1
-
     return False, env.episode_length
-
 
 
 def run_episode_rl(env, policy, device, seed):
@@ -98,7 +87,12 @@ def run_episode_rl(env, policy, device, seed):
 
 def main():
     args = parse_args()
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    if torch.cuda.is_available():
+        device = "cuda"
+    elif getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+        device = "mps"
+    else:
+        device = "cpu"
     print(f"Device: {device}")
     print(f"Model: {args.model}")
     print(f"Checkpoint: {args.checkpoint}")

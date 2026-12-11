@@ -42,29 +42,22 @@ class LeRobotWriter:
                 "Укажите новый путь или удалите незавершённый датасет."
             )
 
-        # TODO (Урок 4, часть 1): опишите схему observation.state, action
-        # и observation.images.front. Точные требования приведены в уроке.
-
-        names = [f"joint_{i}" for i in range(1, 8)] + ["gripper"]
-
         features = {
             "observation.state": {
-                "dtype": "float32",
-                "shape": (8,),
-                "names": names,
+                "dtype": "float32", "shape": (8,),
+                "names": ["joint_1", "joint_2", "joint_3", "joint_4",
+                        "joint_5", "joint_6", "joint_7", "gripper"],
             },
             "action": {
-                "dtype": "float32",
-                "shape": (8,),
-                "names": names,
+                "dtype": "float32", "shape": (8,),
+                "names": ["action_1", "action_2", "action_3", "action_4",
+                        "action_5", "action_6", "action_7", "gripper_action"],
             },
             "observation.images.front": {
-                "dtype": "video",
-                "shape": (84, 84, 3),
+                "dtype": "video", "shape": (84, 84, 3),
                 "names": ["height", "width", "channels"],
             },
         }
-
         if features is Ellipsis:
             raise NotImplementedError(
                 "Заполните TODO features в LeRobotWriter (см. Урок 4)."
@@ -78,7 +71,7 @@ class LeRobotWriter:
             features=features,
             use_videos=True,
             image_writer_threads=4,
-            vcodec="h264",
+            video_backend="pyav",
         )
 
     def add_episode(self, obs_arr, state_arr, act_arr):
@@ -90,20 +83,12 @@ class LeRobotWriter:
             )
 
         for obs, state, action in zip(obs_arr, state_arr, act_arr, strict=True):
-            # TODO (Урок 4, часть 2): соберите словарь frame с состоянием,
-            # действием, изображением и текстовым описанием задачи.
-
             frame = {
-                "observation.state": np.asarray(state, dtype=np.float32),
-                "action": np.asarray(action, dtype=np.float32),
-                "observation.images.front": np.asarray(obs, dtype=np.uint8),
-                "task": "Pick up the cube and place it in the target zone",
+                "observation.state": state.astype(np.float32),
+                "action": action.astype(np.float32),
+                "observation.images.front": obs.astype(np.uint8),
+                "task": "pick and place cube",
             }
-
-            if frame is Ellipsis:
-                raise NotImplementedError(
-                    "Заполните TODO frame в LeRobotWriter (см. Урок 4)."
-                )
             self.dataset.add_frame(frame)
 
         self.dataset.save_episode()

@@ -12,32 +12,20 @@ import time
 import numpy as np
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader
 from torch.utils.tensorboard import SummaryWriter
 
 from model import BCPolicy
 
 
-
 def train_step(model, optimizer, obs_batch, action_batch):
-    # 1. Обнуляем градиенты
     optimizer.zero_grad()
-
-    # 2. Предсказываем действия по изображениям
-    pred = model(obs_batch)
-
-    # 3. Считаем ошибку относительно действий эксперта
-    loss = nn.functional.mse_loss(pred, action_batch)
-
-    # 4. Вычисляем градиенты
+    predicted_actions = model(obs_batch)
+    loss = F.mse_loss(predicted_actions, action_batch)
     loss.backward()
-
-    # 5. Обновляем веса нейросети
     optimizer.step()
-
     return loss.item()
-
-
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Обучение BC-модели")
@@ -100,7 +88,12 @@ def main():
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
 
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    if torch.cuda.is_available():
+        device = "cuda"
+    elif getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+        device = "mps"
+    else:
+        device = "cpu"
     print(f"Device: {device}")
 
     train_dataset = EpisodeDataset(args.train_dir)
