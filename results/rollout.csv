@@ -1,0 +1,154 @@
+model,episode,result,diagnostic,steps
+bc_1k,1,success,,54
+bc_1k,2,success,,146
+bc_1k,3,success,,399
+bc_1k,4,success,,118
+bc_1k,5,success,,332
+bc_1k,6,fail,cube dropped after lift,600
+bc_1k,7,success,,120
+bc_1k,8,fail,cube dropped after lift,600
+bc_1k,9,success,,57
+bc_1k,10,success,,31
+bc_1k,11,success,,51
+bc_1k,12,success,,28
+bc_1k,13,fail,cube dropped after lift,600
+bc_1k,14,success,,46
+bc_1k,15,success,,144
+bc_1k,16,success,,457
+bc_1k,17,success,,259
+bc_1k,18,success,,80
+bc_1k,19,success,,26
+bc_1k,20,success,,234
+bc_1k,21,success,,21
+bc_1k,22,fail,cube dropped after lift,600
+bc_1k,23,success,,61
+bc_1k,24,fail,cube dropped after lift,600
+bc_1k,25,success,,141
+bc_1k,26,success,,28
+bc_1k,27,fail,cube dropped after lift,600
+bc_1k,28,fail,cube dropped after lift,600
+bc_1k,29,success,,380
+bc_1k,30,fail,cube dropped after lift,600
+bc_1k,31,success,,131
+bc_1k,32,success,,21
+bc_1k,33,success,,29
+bc_1k,34,success,,336
+bc_1k,35,fail,cube dropped after lift,600
+bc_1k,36,success,,155
+bc_1k,37,fail,cube dropped after lift,600
+bc_1k,38,success,,117
+bc_1k,39,fail,cube dropped after lift,600
+bc_1k,40,success,,27
+bc_1k,41,success,,92
+bc_1k,42,success,,65
+bc_1k,43,success,,26
+bc_1k,44,fail,cube dropped after lift,600
+bc_1k,45,fail,cube dropped after lift,600
+bc_1k,46,success,,86
+bc_1k,47,success,,148
+bc_1k,48,success,,218
+bc_1k,49,fail,cube dropped after lift,600
+bc_1k,50,success,,23
+bc_1k,TOTAL,36/50,72.0%,
+bc_10k,1,success,,27
+bc_10k,2,success,,50
+bc_10k,3,success,,55
+bc_10k,4,success,,91
+bc_10k,5,success,,23
+bc_10k,6,success,,453
+bc_10k,7,success,,73
+bc_10k,8,success,,137
+bc_10k,9,success,,28
+bc_10k,10,success,,53
+bc_10k,11,success,,58
+bc_10k,12,success,,29
+bc_10k,13,success,,460
+bc_10k,14,success,,54
+bc_10k,15,success,,33
+bc_10k,16,success,,123
+bc_10k,17,success,,264
+bc_10k,18,success,,57
+bc_10k,19,success,,30
+bc_10k,20,success,,60
+bc_10k,21,success,,21
+bc_10k,22,success,,110
+bc_10k,23,success,,28
+bc_10k,24,success,,204
+bc_10k,25,success,,218
+bc_10k,26,success,,62
+bc_10k,27,success,,29
+bc_10k,28,success,,428
+bc_10k,29,success,,289
+bc_10k,30,success,,26
+bc_10k,31,success,,30
+bc_10k,32,success,,24
+bc_10k,33,success,,130
+bc_10k,34,fail,cube dropped after lift,600
+bc_10k,35,success,,273
+bc_10k,36,success,,104
+bc_10k,37,success,,76
+bc_10k,38,success,,137
+bc_10k,39,success,,495
+bc_10k,40,success,,26
+bc_10k,41,fail,cube dropped after lift,600
+bc_10k,42,success,,76
+bc_10k,43,success,,26
+bc_10k,44,success,,174
+bc_10k,45,success,,303
+bc_10k,46,success,,130
+bc_10k,47,success,,62
+bc_10k,48,success,,50
+bc_10k,49,success,,70
+bc_10k,50,success,,21
+bc_10k,TOTAL,48/50,96.0%,
+rl_expert,1,success,,26
+rl_expert,2,success,,76
+rl_expert,3,success,,27
+rl_expert,4,success,,194
+rl_expert,5,success,,21
+rl_expert,6,success,,207
+rl_expert,7,success,,77
+rl_expert,8,fail,cube not lifted,600
+rl_expert,9,success,,28
+rl_expert,10,success,,24
+rl_expert,11,success,,26
+rl_expert,12,success,,27
+rl_expert,13,success,,26
+rl_expert,14,success,,25
+rl_expert,15,success,,23
+rl_expert,16,success,,127
+rl_expert,17,success,,58
+rl_expert,18,success,,28
+rl_expert,19,success,,29
+rl_expert,20,success,,32
+rl_expert,21,success,,21
+rl_expert,22,success,,27
+rl_expert,23,success,,24
+rl_expert,24,success,,130
+rl_expert,25,success,,83
+rl_expert,26,success,,23
+rl_expert,27,success,,28
+rl_expert,28,success,,24
+rl_expert,29,success,,112
+rl_expert,30,success,,27
+rl_expert,31,success,,28
+rl_expert,32,success,,20
+rl_expert,33,success,,27
+rl_expert,34,success,,23
+rl_expert,35,success,,63
+rl_expert,36,success,,77
+rl_expert,37,success,,23
+rl_expert,38,success,,18
+rl_expert,39,success,,23
+rl_expert,40,success,,25
+rl_expert,41,success,,30
+rl_expert,42,success,,91
+rl_expert,43,success,,26
+rl_expert,44,success,,124
+rl_expert,45,success,,31
+rl_expert,46,success,,89
+rl_expert,47,success,,57
+rl_expert,48,success,,27
+rl_expert,49,success,,39
+rl_expert,50,success,,20
+rl_expert,TOTAL,49/50,98.0%,

@@ -1,0 +1,72 @@
+diff --git a/collect_data.py b/collect_data.py
+--- a/collect_data.py
++++ b/collect_data.py
+@@ -45,26 +45,26 @@ class LeRobotWriter:
+-        features = ...
++        names = [f"joint_{i}" for i in range(1, 8)] + ["gripper"]
++        features = {
++            "observation.state": {
++                "dtype": "float32",
++                "shape": (8,),
++                "names": names,
++            },
++            "action": {
++                "dtype": "float32",
++                "shape": (8,),
++                "names": names,
++            },
++            "observation.images.front": {
++                "dtype": "video",
++                "shape": (84, 84, 3),
++                "names": ["height", "width", "channels"],
++            },
++        }
+@@ -93,7 +93,12 @@ class LeRobotWriter:
+-            frame = ...
++            frame = {
++                "observation.state": np.asarray(state, dtype=np.float32),
++                "action": np.asarray(action, dtype=np.float32),
++                "observation.images.front": np.asarray(obs, dtype=np.uint8),
++                "task": "Pick up the cube and place it in the target zone",
++            }
+diff --git a/train_bc.py b/train_bc.py
+--- a/train_bc.py
++++ b/train_bc.py
+@@ -22,7 +22,16 @@
+-def train_step(model, optimizer, obs_batch, action_batch):
+-    raise NotImplementedError
++def train_step(model, optimizer, obs_batch, action_batch):
++    optimizer.zero_grad()
++    pred = model(obs_batch)
++    loss = nn.functional.mse_loss(pred, action_batch)
++    loss.backward()
++    optimizer.step()
++    return loss.item()
+diff --git a/inference.py b/inference.py
+--- a/inference.py
++++ b/inference.py
+@@ -55,7 +55,24 @@
+-def run_episode_bc(env, policy, device, seed):
+-    raise NotImplementedError
++def run_episode_bc(env, policy, device, seed):
++    obs = env.reset(seed=seed)
++    for step in range(env.episode_length):
++        obs_tensor = (
++            torch.from_numpy(obs)
++            .permute(2, 0, 1)
++            .unsqueeze(0)
++            .to(device=device, dtype=torch.float32)
++            .div(255.0)
++        )
++        with torch.no_grad():
++            action = policy(obs_tensor).squeeze(0).cpu().numpy()
++        obs, success, done = env.step(action)
++        if done:
++            return success, step + 1
++    return False, env.episode_length
+diff --git a/visualize_episode.py b/visualize_episode.py
+--- a/visualize_episode.py
++++ b/visualize_episode.py
+@@ -0,0 +1,62 @@
++# Скрипт визуализации одного .npz-эпизода (Урок 3).
++# Загружает obs/actions, рисует кадры 0/10/20/30 и подписывает вектор действия.
